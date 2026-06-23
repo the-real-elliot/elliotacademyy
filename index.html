@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REBELLION ACADEMY — fsociety | TheRealElliot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- Sidebar -->
+  <nav id="sidebar">
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <div>
+        <div class="logo-title">REBELLION</div>
+        <div style="font-size:10px;color:#ff3344;letter-spacing:2px;">THE REAL ELLIOT</div>
+        <div class="logo-sub">ACADEMY</div>
+      </div>
+    </div>
+    <div class="xp-bar-wrap">
+      <div class="xp-info">
+        <span id="nav-level">Lv.1</span>
+        <span id="nav-xp">0 XP</span>
+      </div>
+      <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showView('dashboard')" class="nav-link" data-view="dashboard">⬡ Dashboard</a></li>
+      <li><a href="#" onclick="showView('modules')" class="nav-link" data-view="modules">◈ Modules</a></li>
+      <li><a href="#" onclick="showView('labs')" class="nav-link" data-view="labs">⬢ Interactive Labs</a></li>
+      <li><a href="#" onclick="showView('terminal')" class="nav-link" data-view="terminal">▶ Terminal</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <span class="badge-green">● AUTHORIZED USE ONLY</span>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="main">
+    <!-- Dashboard -->
+    <div id="view-dashboard" class="view">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p class="subtitle">Your cybersecurity training command center</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-val" id="stat-xp">0</div><div class="stat-label">Total XP</div></div>
+        <div class="stat-card"><div class="stat-icon">🎯</div><div class="stat-val" id="stat-level">1</div><div class="stat-label">Level</div></div>
+        <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-val" id="stat-lessons">0</div><div class="stat-label">Lessons Done</div></div>
+        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-val" id="stat-modules">0</div><div class="stat-label">Modules Started</div></div>
+      </div>
+      <h2 class="section-title">Learning Modules</h2>
+      <div class="module-grid" id="dash-modules"></div>
+    </div>
+
+    <!-- Modules List -->
+    <div id="view-modules" class="view hidden">
+      <div class="page-header">
+        <h1>Learning Modules</h1>
+        <p class="subtitle">21 modules from Linux basics to advanced APT techniques</p>
+      </div>
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="filterModules('all',this)">All</button>
+        <button class="filter-btn" onclick="filterModules('beginner',this)">Beginner</button>
+        <button class="filter-btn" onclick="filterModules('intermediate',this)">Intermediate</button>
+        <button class="filter-btn" onclick="filterModules('advanced',this)">Advanced</button>
+      </div>
+      <div class="module-grid" id="modules-list"></div>
+    </div>
+
+    <!-- Module Detail -->
+    <div id="view-module-detail" class="view hidden">
+      <div class="back-btn-wrap"><button class="back-btn" onclick="showView('modules')">← Back to Modules</button></div>
+      <div id="module-detail-content"></div>
+    </div>
+
+    <!-- Lesson View -->
+    <div id="view-lesson" class="view hidden">
+      <div class="back-btn-wrap"><button class="back-btn" id="lesson-back-btn">← Back to Module</button></div>
+      <div id="lesson-content"></div>
+    </div>
+
+    <!-- Labs -->
+    <div id="view-labs" class="view hidden">
+      <div class="page-header">
+        <h1>Interactive Labs</h1>
+        <p class="subtitle">Mission-based terminal simulations — practice real attack techniques</p>
+      </div>
+      <div class="labs-grid" id="labs-list"></div>
+    </div>
+
+    <!-- Lab Terminal -->
+    <div id="view-lab-terminal" class="view hidden">
+      <div class="back-btn-wrap"><button class="back-btn" onclick="showView('labs')">← Back to Labs</button></div>
+      <div class="lab-layout">
+        <div class="lab-sidebar">
+          <div class="lab-title" id="lab-title"></div>
+          <div class="lab-briefing" id="lab-briefing"></div>
+          <div class="lab-objective" id="lab-objective"></div>
+          <div class="mission-steps" id="mission-steps"></div>
+        </div>
+        <div class="lab-terminal-wrap">
+          <div class="terminal-header">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="term-title" id="lab-term-title">terminal</span>
+          </div>
+          <div class="terminal-output" id="lab-output"></div>
+          <div class="terminal-input-row">
+            <span class="prompt" id="lab-prompt">root@rebellion:~#</span>
+            <input type="text" id="lab-input" class="term-input" placeholder="type your command..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Terminal Playground -->
+    <div id="view-terminal" class="view hidden">
+      <div class="page-header">
+        <h1>Terminal Playground</h1>
+        <p class="subtitle">Free-form Kali Linux command simulation — type 'help' to start</p>
+      </div>
+      <div class="terminal-card">
+        <div class="terminal-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="term-title">root@rebellion:~#</span>
+        </div>
+        <div class="terminal-output" id="term-output">
+          <div class="out-system">Kali Linux 2024.1 — Rebellion Academy Terminal</div>
+          <div class="out-info">Type 'help' for available commands. All outputs are simulated for educational purposes.</div>
+          <div class="out-blank"></div>
+        </div>
+        <div class="terminal-input-row">
+          <span class="prompt">root@rebellion:~#</span>
+          <input type="text" id="term-input" class="term-input" placeholder="enter command..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="labs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
